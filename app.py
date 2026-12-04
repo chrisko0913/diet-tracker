@@ -223,8 +223,7 @@ st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 # --- 常數定義 ---
 COLUMNS = ["日期", "餐別", "品項", "熱量(kcal)", "蛋白質(g)", "碳水(g)", "脂肪(g)"]
 MEAL_TYPES = ["早餐", "午餐", "晚餐", "點心/飲品"]
-GEMINI_MODELS = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]
-
+GEMINI_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.0-flash", "gemini-2.5-flash"]
 ACTIVITY_MAP = {
     "久坐少動（辦公室 / 少運動）": 1.2,
     "輕度活動（每週運動 1–3 天）": 1.375,
