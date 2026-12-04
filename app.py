@@ -11,7 +11,7 @@ from google.genai import types
 
 # --- 頁面基本設定 ---
 st.set_page_config(
-    page_title="NutriLens AI｜飲食熱量與蛋白質紀錄器",
+    page_title="AI 飲食熱量與營養素紀錄器",
     page_icon="🥗",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -165,42 +165,41 @@ html, body, [class*="css"] {
 
 /* 分頁籤與按鈕美化 */
 .stTabs [data-baseweb="tab-list"] {
-    gap: 0.5rem;
-    background: var(--secondary-background-color);
-    padding: 0.4rem;
-    border-radius: 14px;
-    border: 1px solid rgba(128, 128, 128, 0.15);
+    gap: 8px !important;
+    background-color: var(--secondary-background-color) !important;
+    padding: 6px !important;
+    border-radius: 14px !important;
+    border: 1px solid rgba(128, 128, 128, 0.16) !important;
+    width: fit-content !important;
 }
-.stTabs [data-baseweb="tab"] {
-    border-radius: 10px;
-    padding: 0.5rem 1.05rem;
-    font-weight: 600;
+.stTabs [data-baseweb="tab-highlight"],
+.stTabs [data-baseweb="tab-border"] {
+    display: none !important;
+}
+.stTabs button[data-baseweb="tab"] {
+    height: auto !important;
+    padding: 8px 18px !important;
+    border-radius: 10px !important;
     border: none !important;
+    background-color: transparent !important;
+    transition: all 0.2s ease !important;
 }
-.stTabs [aria-selected="true"] {
-    background: #10B981 !important;
+.stTabs button[data-baseweb="tab"] p {
+    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+}
+.stTabs button[data-baseweb="tab"]:hover {
+    background-color: rgba(16, 185, 129, 0.1) !important;
+}
+.stTabs button[data-baseweb="tab"][aria-selected="true"] {
+    background: linear-gradient(135deg, #0F766E 0%, #10B981 100%) !important;
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.26) !important;
+}
+.stTabs button[data-baseweb="tab"][aria-selected="true"] p {
     color: #FFFFFF !important;
+    font-weight: 700 !important;
 }
-div.stButton > button[kind="primary"] {
-    background: linear-gradient(135deg, #0D9488 0%, #10B981 100%);
-    border: none;
-    border-radius: 12px;
-    font-weight: 700;
-    padding: 0.55rem 1.1rem;
-    color: #FFFFFF;
-    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
-}
-div.stButton > button[kind="primary"]:hover {
-    filter: brightness(1.06);
-}
-div.stButton > button {
-    border-radius: 10px;
-    font-weight: 600;
-}
-</style>
-"""
-st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
-
 # --- 常數定義 ---
 COLUMNS = ["日期", "餐別", "品項", "熱量(kcal)", "蛋白質(g)", "碳水(g)", "脂肪(g)"]
 MEAL_TYPES = ["早餐", "午餐", "晚餐", "點心/飲品"]
