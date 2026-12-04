@@ -200,6 +200,26 @@ html, body, [class*="css"] {
     color: #FFFFFF !important;
     font-weight: 700 !important;
 }
+div.stButton > button[kind="primary"] {
+    background: linear-gradient(135deg, #0D9488 0%, #10B981 100%);
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    padding: 0.55rem 1.1rem;
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+}
+div.stButton > button[kind="primary"]:hover {
+    filter: brightness(1.06);
+}
+div.stButton > button {
+    border-radius: 10px;
+    font-weight: 600;
+}
+</style>
+"""
+st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
+
 # --- 常數定義 ---
 COLUMNS = ["日期", "餐別", "品項", "熱量(kcal)", "蛋白質(g)", "碳水(g)", "脂肪(g)"]
 MEAL_TYPES = ["早餐", "午餐", "晚餐", "點心/飲品"]
@@ -340,7 +360,7 @@ def analyze_food_with_gemini(api_key, text_desc, pil_image=None):
 
     prompt = (
         "你是專業的台灣營養師。請依據使用者提供的食物照片與文字說明，拆解出每一樣食物，"
-        "並以台灣常見份量估算熱量與三大營養素。\n"
+        "並以台灣常見外食份量估算熱量與三大營養素。\n"
         "請嚴格回傳 JSON 格式（不要有多餘說明文字），結構如下：\n"
         "{\n"
         '  "summary": "一句簡短營養點評（繁體中文，40字內）",\n'
@@ -548,7 +568,7 @@ with st.sidebar:
 hero_html = (
     '<div class="hero-banner">'
     '<div>'
-    '<div class="hero-title">🥗 NutriLens AI 飲食熱量與蛋白質紀錄器</div>'
+    '<div class="hero-title">🥗 AI 飲食熱量與營養素紀錄器</div>'
     '<div class="hero-sub">拍照或一句話自動拆解營養素・TDEE 目標即時連動・互動式飲食趨勢分析</div>'
     '</div>'
     '<div class="hero-badges">'
@@ -599,7 +619,6 @@ kcal_bar_color = "#EF4444" if kcal_rem < 0 else "#10B981"
 
 kpi_html = (
     '<div class="kpi-grid">'
-    # Card 1: 熱量
     '<div class="kpi-card">'
     '<div class="kpi-top">'
     '<span class="kpi-label">🔥 今日攝取熱量</span>'
@@ -609,7 +628,6 @@ kpi_html = (
     f'<div class="kpi-target">目標 {kcal_goal:,} kcal（{day_kcal / kcal_goal * 100:.0f}%）</div>'
     f'<div class="kpi-bar-bg"><div class="kpi-bar-fill" style="width:{kcal_pct:.1f}%;background:{kcal_bar_color};"></div></div>'
     '</div>'
-    # Card 2: 蛋白質
     '<div class="kpi-card">'
     '<div class="kpi-top">'
     '<span class="kpi-label">🥩 蛋白質</span>'
@@ -619,7 +637,6 @@ kpi_html = (
     f'<div class="kpi-target">目標 {pro_goal} g（還差 {max(0.0, pro_goal - day_pro):.1f} g）</div>'
     f'<div class="kpi-bar-bg"><div class="kpi-bar-fill" style="width:{pro_pct:.1f}%;background:#0D9488;"></div></div>'
     '</div>'
-    # Card 3: 碳水
     '<div class="kpi-card">'
     '<div class="kpi-top">'
     '<span class="kpi-label">🍚 碳水化合物</span>'
@@ -629,7 +646,6 @@ kpi_html = (
     f'<div class="kpi-target">建議額度 {carb_goal} g</div>'
     f'<div class="kpi-bar-bg"><div class="kpi-bar-fill" style="width:{carb_pct:.1f}%;background:#F59E0B;"></div></div>'
     '</div>'
-    # Card 4: 脂肪
     '<div class="kpi-card">'
     '<div class="kpi-top">'
     '<span class="kpi-label">🥑 脂肪</span>'
@@ -656,7 +672,6 @@ with tab_ai:
         st.markdown("#### 📸 輸入餐點照片或一句話描述")
         ai_meal = st.selectbox("選擇餐別", MEAL_TYPES, key="ai_meal")
 
-        # 一鍵示範句，方便現場展示或快速體驗
         st.caption("💡 快速試試範例描述：")
         ex1, ex2, ex3 = st.columns(3)
         ex1.button(
@@ -862,7 +877,6 @@ with tab_chart:
                     font=dict(family="Plus Jakarta Sans, Noto Sans TC, sans-serif"),
                 )
 
-                # 圖一：每日熱量長條圖（超標自動標橘紅、達標標翡翠綠）
                 bar_colors = ["#EF4444" if v > kcal_goal else "#10B981" for v in daily["熱量(kcal)"]]
                 fig_kcal = go.Figure(
                     data=[
@@ -893,7 +907,6 @@ with tab_chart:
                 )
                 st.plotly_chart(fig_kcal, use_container_width=True)
 
-                # 圖二：每日蛋白質趨勢面積折線圖
                 fig_pro = go.Figure(
                     data=[
                         go.Scatter(
